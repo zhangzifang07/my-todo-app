@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办清单</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='4' width='24' height='24' rx='4' fill='%234a90d9'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+  <div id="app">
+    <div class="card">
+      <header class="header">
+        <h1 class="title">待办清单</h1>
+        <div class="input-area">
+          <button id="priority-btn" class="priority-toggle" aria-label="标记为重要" title="标记为重要">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+              <path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/>
+            </svg>
+          </button>
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="有什么需要做的？"
+            autocomplete="off"
+          >
+          <button id="add-btn" class="add-btn" aria-label="添加任务">
+            添加
+          </button>
+        </div>
+      </header>
+
+      <nav class="filter-bar">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="active">进行中</button>
+        <button class="filter-btn" data-filter="completed">已完成</button>
+      </nav>
+
+      <main class="todo-main">
+        <ul id="todo-list" class="todo-list"></ul>
+        <div id="empty-state" class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="8" width="56" height="64" rx="6" stroke="#bdc3c7" stroke-width="3" fill="none"/>
+            <line x1="24" y1="28" x2="56" y2="28" stroke="#bdc3c7" stroke-width="3" stroke-linecap="round"/>
+            <line x1="24" y1="40" x2="48" y2="40" stroke="#bdc3c7" stroke-width="3" stroke-linecap="round"/>
+            <line x1="24" y1="52" x2="40" y2="52" stroke="#bdc3c7" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="16" fill="#4a90d9"/>
+            <path d="M52 60l5 5 11-11" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p id="empty-text" class="empty-text">还没有任务，添加一个吧</p>
+        </div>
+      </main>
+
+      <footer id="footer" class="footer">
+        <span id="task-count" class="task-count">0 项待完成</span>
+      </footer>
+    </div>
+    <button id="clear-all-btn" class="clear-all-btn">
+      <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
+        <path d="M2 5l3.293 3.293a1 1 0 001.414 0L10 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      清空全部任务
+    </button>
+  </div>
+
+  <!-- 确认弹窗 -->
+  <div id="confirm-dialog" class="confirm-overlay" hidden>
+    <div class="confirm-card">
+      <p class="confirm-text">确定要清空所有任务吗？此操作不可撤销。</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="confirm-btn confirm-btn--cancel">取消</button>
+        <button id="confirm-ok" class="confirm-btn confirm-btn--danger">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
